@@ -1,0 +1,13 @@
+id,nome,capitulo,tipo,hp,atq,def,shadow_crystal,recompensa_principal,trilha_sonora
+1,Jevil,1,Secreto / Shadow Crystal,3500,6,5,True,Jevilstail / Devilsknife,THE WORLD REVOLVING
+2,King,1,Final de Capítulo,3000,5,0,False,Progressão na história,Chaos King
+3,Spamton,2,Minichefe,1600,6,0,False,Não cadastrado,BIG SHOT
+4,Spamton NEO,2,Final / Shadow Crystal,4802,7,3,True,Shadow Crystal / Dealer's Ribbon / Dealmaker / PuppetScarf,BIG SHOT
+5,Queen,2,Chefe de Capítulo,3500,6,2,False,Progressão na história,Attack of the Killer Queen
+6,GIGA Queen,2,Final (Arcade),2500,7,4,False,Progressão na história,Knock You Down !!
+7,Tenna,3,Chefe de Capítulo,4200,7,3,False,TV Remote / TennaTie,TV Time
+8,Knight,3,Secreto / Shadow Crystal,5500,9,6,True,Black Shard,Black Knife
+9,Titan,4,Final de Capítulo,6000,8,5,False,Guard's Shard,GUARDIAN
+10,Hammer of Justice,4,Secreto / Shadow Crystal,4600,7,4,True,Justice Badge / JusticeAxe,Hammer of Justice
+11,Flowery,5,Chefe de Capítulo,7000,9,7,False,Flower Crown,Flower Man
+12,Pink,5,Secreto / Shadow Crystal,4500,7,4,True,Pink Ribbon,Cutie Mew Mew Magic

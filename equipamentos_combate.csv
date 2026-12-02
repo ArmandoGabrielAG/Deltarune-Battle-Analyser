@@ -1,0 +1,70 @@
+id,nome,tipo_item,subtipo,atq,def,mag,preco,capitulo_obtencao,efeito_combate,quem_equipa,cristal
+1,Wood Blade,Arma,Espada,0,0,0,N/C,1,Arma inicial de Kris,Kris,N
+2,Spookysword,Arma,Espada,2,0,0,200 D$,1,Spookiness UP,Kris,N
+3,BounceBlade,Arma,Espada,3,1,0,N/C,1,Aumenta +1 DEF ao defender,Kris,N
+4,MechaSaber,Arma,Espada,5,0,0,250 D$,2,Annoying,Kris,N
+5,TwistedSwd,Arma,Espada,16,0,0,N/C,2,Aumenta Trance na Rota Alternativa,Kris,N
+6,Saber10,Arma,Espada,6,0,0,80 POINTS,3,Aumenta dano de ataques físicos,Kris,N
+7,Mane Ax,Arma,Machado,0,0,0,N/C,1,Arma inicial de Susie,Susie,N
+8,Brave Ax,Arma,Machado,2,0,0,150 D$,1,Guts UP,Susie,N
+9,AutoAxe,Arma,Machado,4,0,0,250 D$,2,BadIdea,Susie,N
+10,Devilsknife,Arma,Machado/Foice,5,0,0,N/C,1,Reduz custo de TP de Spells em 10%,Susie,S
+11,Red Scarf,Arma,Cachecol,0,0,0,N/C,1,Arma inicial de Ralsei,Ralsei,N
+12,DaintyScarf,Arma,Cachecol,1,0,2,200 D$,1,Fluffiness UP,Ralsei,N
+13,FiberScarf,Arma,Cachecol,2,0,2,N/C,1,Nenhum,Ralsei,N
+14,PuppetScarf,Arma,Cachecol,4,0,-3,N/C,2,Alto ATQ mas penaliza Magia,Ralsei,S
+15,FreezeRing,Arma,Anel,0,0,4,N/C,2,Permite conjurar SnowGrave,Noelle,N
+16,ThornRing,Arma,Anel,10,0,0,N/C,2,Drena HP e reduz custo de TP,Noelle,N
+17,JusticeAxe,Arma,Machado,12,0,0,N/C,4,Aumenta dano de ataques físicos,Susie,S
+18,BlackShard,Arma,Espada,16,0,0,N/C,3,Titan leva 3x de dano a mais com o escudo e 10x de dano sem o escudo, Kris,S
+19,WoodBlade2,Arma,Espada,10,0,0,500 D$,5,Aumenta dano de ataques físicos,Kris,N
+20,AquaKnife,Arma,Espada,10,2,0,100F$ e 3P$,5,Aumenta o retangulo de acerto crítico em um ataque,Kris,S
+21,ToxicAxe,Arma,Machado,6,0,0,80 POINTS,3,Aumenta dano de ataque físico,Susie,N
+22,AbsorbAxe,Arma,Machado,8,0,0,N/C,4,Em todo ataque aumenta 10% de vida,Susie,N
+23,Thatchet,Arma,Machado,10,0,0,N/C,5,Aumenta dano de ataques físicos,Susie,N
+24,Ragger,Arma,Cachecol,2,0,0,N/C,1,Aumenta dano de ataques físicos,Ralsei,N
+25,Ragger2,Arma,Cachecol,5,0,-1,N/C,2,Aumenta dano de ataques físicos e diminui ponto de magia,Ralsei,N
+26,FlexScarf,Arma,Cachecol,4,0,1,80 POINTS,3,Aumenta dano de ataques físicos,Ralsei,N
+27,ScarfMark,Arma,Cachecol,4,1,1,900 D$,4,Aumenta dano de ataques físicos,Ralsei,N
+28,MistleWP,Arma,Cachecol,6,0,2,N/C,5,Aumenta dano de ataques físicos,Ralsei,N
+29,BlueShoes,Arma,Calçado,2,4,6,100F$ e 3P$,5,Pacify0TP,Ralsei,S
+30,BrokenScarf,Arma,Cachecol,12,3,0,N/C,5,Se ficar com o FloweryScarf até o final irá oter esse item,Ralsei,S
+31,SnowRing,Arma,Anel,0,0,0,N/C,2,Arma inicial de Noelle,Noelle,N
+32,Bandage,Armadura,Acessório,0,1,0,N/C,1,Item inicial de cura passiva,Todos,N
+33,Amber Card,Armadura,Carta,0,1,0,100 D$,1,Nenhum,Todos,N
+34,White Ribbon,Armadura,Fita,0,2,0,N/C,1,Aumenta chance de ser alvo,Todos,N
+35,Iron Shackles,Armadura,Algemas,1,1,0,N/C,1,Aumenta ataque e defesa leve,Todos,N
+36,Chain Mail,Armadura,Armadura,0,3,0,N/C,1,Nenhum,Todos,N
+37,Silver Card,Armadura,Carta,0,2,0,250 D$,1,Aumenta ganho de Dark Dollars,Todos,N
+38,Silver Watch,Armadura,Acessório,0,2,0,300 D$,1,Aumenta efeito de Graze,Todos,N
+39,Jevilstail,Armadura,Repelente,2,2,2,N/C,1,Aumenta ATQ DEF e MAG simultaneamente,Todos,S
+40,B.ShotBowtie,Armadura,Gravata,1,2,1,300 D$,2,Aumenta ATQ / DEF / MAG,Todos,N
+41,RoyalPin,Armadura,Broche,0,3,1,1000 D$,2,Aumenta defesa e magia,Todos,N
+42,Dealmaker,Armadura,Óculos,0,5,5,N/C,2,Aumenta D$ em +30% / Alta resistência,Todos,S
+43,Shadow Mantle,Armadura,Manto,0,10,0,N/C,1,Reduz dano de elementos Dark/Star,Todos,S
+44,Pink Ribbon,Armadura,Fita,0,1,0,N/C,2,Aumenta o raio de Graze no SOUL,Todos,N
+45,TwinRibbon,Armadura,Fita,0,3,0,N/C,2,Maior alcance de Graze,Todos,N
+46,BlueRibbon,Armadura,Fita,0,2,1,N/C,2,Aumenta eficácia de curas recebidas,Todos,N
+47,SpikeBand,Armadura,Bracelete,2,2,0,N/C,2,Equilíbrio de ataque e defesa,Todos,N
+48,Waferguard,Armadura,Escudo,0,4,0,N/C,2,Reduz impacto físico pesado,Todos,N
+49,GreenApron,Armadura,Avental,0,2,0,100 F$,1,Recupera HP ao usar Defend,Todos,S
+50,SethSpecs,Armadura,Óculos,0,2,2,N/C,2,Aumenta tempo de invencibilidade,Todos,N
+51,Mannequin,Armadura,Acessório,0,3,0,N/C,2,Aumenta dano de fantoches,Todos,N
+52,TrueTie,Armadura,Gravata,0,4,0,N/C,2,Reduz dano de fantoches,Todos,N
+53,TennaTie,Armadura,Gravata,2,3,0,N/C,3,Aumenta poder em batalhas de chefe,Todos,N
+54,TensionBow,Armadura,Acessório,0,2,0,N/C,2,Aumenta ganho de TP no Graze,Todos,N
+55,Dice Brace,Armadura,Bracelete,0,0,2,N/C,1,Aumenta a defesa,Todos,N
+56,GlowWrist,Armadura,Bracelete,0,0,2,200 D$,2,Aumenta a defesa,Todos,N
+57,FrayedBowtie,Armadura,Gravata,1,1,1,50-149 D$,2,Reduz dano de puppet/cat em 15%,Kris/Ralsei,N
+58,LodeStone,Armadura,Acessório,0,0,2,60 POINTS/220 D$,3,Mais ganho de TP,Todos,N
+59,GingerGuard,Armadura,Escudo,0,3,0,111 POINTS/862 D$,3,Aumenta defesa,Todos,N
+60,MysticBand,Armadura,Bracelete,0,0,4,N/C,4,Aumenta magia,Todos,N
+61,PowerBand,Armadura,Bracelete,4,0,0,N/C,4,Aumenta ataque,Todos,N
+62,GoldWidow,Armadura,Acessório,1,5,1,9999D$,4,Diminui em 10% os D$ ganhos ao ganhar batalhas,Todos,N
+63,PrincessRBN,Armadura,Fita,2,4,0,N/C,4,Aumenta a elegância,Kris/Ralsei,N
+64,MonarchRBN,Armadura,Fita,0,6,2,N/C,5,Aumenta a cura em 12.5%,Kris/Ralsei,N
+65,DogWidow,Armadura,Acessório,0,0,6,N/C,5,$-90% de D$ ganhos ao ganhar batalhas,Todos,N
+66,NetskieHat,Armadura,Chapéu,0,6,0,1500 D$,5,Aumenta a defesa,Todos,N
+67,SethSpecs,Armadura,Óculos,0,4,6,100F$ e 3P$,5,Deixa a alma 20% mais tempo invulnerável,Todos,S
+68,YellowHat,Armadura,Chapéu,4,4,4,100F$ e 3P$,5,magia é 20% mais forte,Todos,S
+69,O.Glove,Armadura,Luva,4,8,0,100F$ e 3P$,5,Magia Scythemare custa menos TP,Susie/Noelle,S
