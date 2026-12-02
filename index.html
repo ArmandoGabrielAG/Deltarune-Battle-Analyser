@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deltarune - Analisador de Combate</title>
+    <style>
+        @font-face {
+            font-family: 'PixelText';
+            src: url("{{ url_for('static', filename='fonts/deltarune-8-bit-font-cyrillic.otf') }}") format('opentype');
+        }
+
+        @font-face {
+            font-family: 'DeltaruneTitle';
+            src: url("{{ url_for('static', filename='fonts/deltarune.ttf') }}") format('truetype');
+        }
+
+        :root {
+            --green: #07c007;
+            --green-bright: #07c007;
+            --green-dark: #075007;
+            --black: #000000;
+            --panel: #000000;
+            --line: #07c007;
+        }
+
+        * {
+            box-sizing: border-box;
+            text-transform: uppercase;
+        }
+
+        body {
+            background: #000000;
+            color: var(--green-bright);
+            font-family: 'PixelText', 'Courier New', monospace;
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+            background: var(--panel);
+            padding: 32px;
+            border: 4px solid var(--green);
+            box-shadow: 8px 8px 0 #000000;
+            image-rendering: pixelated;
+        }
+
+        h1 {
+            font-family: 'DeltaruneTitle', 'PixelText', monospace;
+            text-align: center;
+            color: var(--green);
+            font-size: clamp(1.35rem, 5.5vw, 2.4rem);
+            line-height: 1.5;
+            margin: 0 0 28px;
+            text-shadow: 3px 3px 0 #000000;
+        }
+
+        .form-group { margin-bottom: 22px; }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--green-bright);
+            font-size: 0.68rem;
+            line-height: 1.6;
+        }
+
+        select, button {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px;
+            background: #000000;
+            color: var(--green-dark);
+            border: 1px solid var(--green-dark);
+            border-radius: 0;
+            font-size: 0.68rem;
+            font-family: inherit;
+        }
+
+        select:hover,
+        select:focus,
+        select:active,
+        select:valid {
+            color: var(--green-bright);
+            border-color: var(--green-bright);
+            outline: none;
+        }
+
+        select option {
+            background: #000000;
+            color: var(--green-dark);
+        }
+
+        select option:checked {
+            color: var(--green-bright);
+        }
+
+        .focus-party[hidden],
+        .focus-single[hidden] {
+            display: none;
+        }
+
+        button {
+            background: #000000;
+            color: var(--green-dark);
+            border-color: var(--green-dark);
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 5px 5px 0 #000000;
+            transition: transform 0.08s, background 0.08s;
+        }
+
+        button:hover,
+        button:focus-visible {
+            background: #000000;
+            color: var(--green-bright);
+            border-color: var(--green-bright);
+            outline: none;
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0 #000000;
+        }
+
+        button:active {
+            color: var(--green-bright);
+            border-color: var(--green-bright);
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0 #000000;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            background: #000000;
+            padding: 20px;
+            border: 3px solid var(--line);
+            border-left: 8px solid var(--green);
+        }
+
+        .result-box h3 { font-size: 0.78rem; line-height: 1.5; }
+
+        .boss-stats {
+            font-size: 0.58rem;
+            line-height: 2;
+            color: #07c007;
+            margin-bottom: 18px;
+            border-bottom: 2px dashed var(--line);
+            padding-bottom: 12px;
+        }
+
+        .party-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .member-card, .item-card {
+            margin-bottom: 14px;
+            background: #000000;
+            border: 2px solid #07c007;
+            padding: 12px;
+        }
+
+        .member-card h4 {
+            color: var(--green);
+            margin: 0 0 12px;
+            font-size: 0.72rem;
+        }
+
+        .item-card { font-size: 0.62rem; line-height: 1.7; }
+        .item-card strong { color: var(--green-bright); }
+
+        .price-badge { color: #07c007; }
+        .chapter-badge { color: #07c007; }
+
+        .analysis-box {
+            margin-top: 30px;
+            padding: 18px;
+            border: 3px solid var(--line);
+            background: #000000;
+        }
+
+        .analysis-box h2 {
+            margin: 0 0 12px;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .analysis-description {
+            margin: 0 0 20px;
+            font-size: 0.58rem;
+            line-height: 1.8;
+        }
+
+        .boss-chart {
+            display: grid;
+            gap: 14px;
+        }
+
+        .boss-chart-row {
+            padding: 12px;
+            border: 2px solid var(--line);
+        }
+
+        .boss-chart-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.62rem;
+            line-height: 1.6;
+        }
+
+        .score-line {
+            display: grid;
+            grid-template-columns: 90px minmax(0, 1fr) 28px;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 0.52rem;
+        }
+
+        .score-track {
+            height: 13px;
+            border: 1px solid var(--line);
+            background: #000000;
+        }
+
+        .score-bar {
+            display: block;
+            height: 100%;
+            background: var(--green);
+        }
+
+        .score-value { text-align: right; }
+
+        .page-tabs {
+            display: flex;
+            gap: 12px;
+            margin: 0 0 28px;
+            border-bottom: 2px solid var(--line);
+        }
+
+        .page-tab {
+            display: inline-block;
+            padding: 12px 14px;
+            color: var(--green-dark);
+            border: 1px solid var(--green-dark);
+            border-bottom: 0;
+            text-decoration: none;
+            font-size: 0.62rem;
+        }
+
+        .page-tab:hover,
+        .page-tab:focus,
+        .page-tab.active {
+            color: var(--green-bright);
+            border-color: var(--green-bright);
+            outline: none;
+        }
+
+        @media (max-width: 680px) {
+            .container { padding: 20px 14px; border-width: 3px; }
+            .party-grid { grid-template-columns: 1fr; }
+            select, button { font-size: 0.58rem; }
+            .analysis-box { padding: 12px; }
+            .score-line { grid-template-columns: 76px minmax(0, 1fr) 24px; gap: 6px; }
+            .page-tabs { gap: 6px; }
+            .page-tab { padding: 10px 8px; font-size: 0.54rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Deltarune Combat Analyzer </h1>
+
+        <nav class="page-tabs" aria-label="Navegação principal">
+            <a class="page-tab {% if pagina == 'recomendacao' %}active{% endif %}"
+               href="{{ url_for('index') }}"
+               {% if pagina == 'recomendacao' %}aria-current="page"{% endif %}>Recomendação</a>
+            <a class="page-tab {% if pagina == 'analise' %}active{% endif %}"
+               href="{{ url_for('analise') }}"
+               {% if pagina == 'analise' %}aria-current="page"{% endif %}>Gráfico de análise</a>
+        </nav>
+
+        {% if pagina == 'recomendacao' %}
+        <form method="POST">
+            <div class="form-group">
+                <label for="boss">Escolha o Boss:</label>
+                <select name="boss" id="boss" required>
+                    <option value="" disabled selected>Selecione um chefe...</option>
+                    {% for b in bosses %}
+                        <option value="{{ b.nome }}" {% if boss_info and boss_info.nome == b.nome %}selected{% endif %}>{{ b.nome }}{% if b.alias %} ({{ b.alias }}){% endif %} (Cap. {{ b.capitulo }} - {{ b.tipo }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="personagem">Escolha o Personagem:</label>
+                <select name="personagem" id="personagem" required>
+                    <option value="" disabled selected>Selecione um personagem...</option>
+                    {% for p in personagens %}
+                        <option value="{{ p }}" {% if resultado and resultado.personagem == p %}selected{% endif %}>{{ p }}{% if p == 'Party' %} — Kris, Susie e Ralsei{% endif %}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group focus-single" id="single-focus">
+                <label for="foco">Foco do combate:</label>
+                <select name="foco" id="foco">
+                    {% for chave, nome in [('ataque', 'Ataque'), ('defesa', 'Defesa'), ('magia', 'Magia')] %}
+                        <option value="{{ chave }}" {% if foco_selecionado == chave %}selected{% endif %}>{{ nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="focus-party" id="party-focus" hidden>
+                {% for membro in ['Kris', 'Susie', 'Ralsei'] %}
+                    <div class="form-group">
+                        <label for="foco-{{ membro|lower }}">Foco de {{ membro }}:</label>
+                        <select name="foco_{{ membro|lower }}" id="foco-{{ membro|lower }}">
+                            {% for chave, nome in [('ataque', 'Ataque'), ('defesa', 'Defesa'), ('magia', 'Magia')] %}
+                                <option value="{{ chave }}" {% if focos_party[membro] == chave %}selected{% endif %}>{{ nome }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit">Analisar Melhor Setup</button>
+        </form>
+
+        {% else %}
+        <section class="analysis-box" aria-labelledby="analysis-title">
+            <h2 id="analysis-title">Análise de estilo por boss</h2>
+            <p class="analysis-description">
+                Compara os pontos totais de ATQ, DEF e MAG dos melhores equipamentos cadastrados até o capítulo do boss. O catálogo não registra garantia de obtenção nem ordem exata dentro do capítulo. As barras são relativas dentro de cada boss; não representam uma simulação exata de dano.
+            </p>
+            <div class="boss-chart">
+                {% for analise in analise_bosses %}
+                    <article class="boss-chart-row">
+                        <div class="boss-chart-heading">
+                            <strong>{{ analise.nome }} · Cap. {{ analise.capitulo }}</strong>
+                            <span>Estilo recomendado: {{ analise.melhor_categoria }}</span>
+                        </div>
+                        {% for categoria in ['Defensivo', 'Magia', 'Ataque'] %}
+                            <div class="score-line">
+                                <span>{{ categoria }}</span>
+                                <div class="score-track" role="img" aria-label="{{ categoria }}: {{ analise.pontuacoes[categoria] }} pontos">
+                                    <span class="score-bar" style="width: {{ analise.barras[categoria] }}%;"></span>
+                                </div>
+                                <span class="score-value">{{ analise.pontuacoes[categoria] }}</span>
+                            </div>
+                        {% endfor %}
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if pagina == 'recomendacao' %}
+        {% if resultado %}
+        <div class="result-box">
+            <h3>Resultados para: <span style="color: var(--green-bright);">{{ resultado.personagem }}</span></h3>
+
+            <div class="boss-stats">
+                <strong>Alvo:</strong> {{ boss_info.nome }}{% if boss_info.alias %} ({{ boss_info.alias }}){% endif %} (Cap. {{ boss_info.capitulo }})<br>
+                <strong>Atributos do Boss:</strong> HP: {{ boss_info.hp }} | ATQ: {{ boss_info.atq }} | Tipo: {{ boss_info.tipo }}<br>
+                <strong>Limite cadastrado:</strong> itens com capítulo registrado até {{ boss_info.capitulo }}<br>
+                <small>O catálogo não informa se cada obtenção é garantida nem a ordem exata dentro do capítulo.</small>
+            </div>
+
+            {% if resultado.personagem == 'Party' %}
+                <div class="party-grid">
+                    {% for membro in resultado.membros %}
+                        <div class="member-card">
+                            <h4>{{ membro.personagem }}</h4>
+                            <p>Foco selecionado: {{ {'ataque': 'Ataque', 'defesa': 'Defesa', 'magia': 'Magia'}[membro.foco] }}</p>
+                            <div class="item-card">
+                                <strong>Arma:</strong> {{ membro.arma.nome if membro.arma else 'Nenhuma' }}<br>
+                                {% if membro.arma %}
+                                    <small>
+                                        ATQ {{ membro.arma.atq }} / MAG {{ membro.arma.mag }}<br>
+                                        {{ membro.arma.efeito_combate }}<br>
+                                        <span class="price-badge">{{ membro.arma.preco }}</span> · <span class="chapter-badge">Cap. {{ membro.arma.capitulo_obtencao }}</span>
+                                    </small>
+                                {% endif %}
+                                {% if membro.alternativa_arma %}
+                                    <small><strong>2ª OPÇÃO:</strong> {{ membro.alternativa_arma.nome }} · ATQ {{ membro.alternativa_arma.atq }} / MAG {{ membro.alternativa_arma.mag }} · {{ membro.alternativa_arma.preco }}</small>
+                                {% endif %}
+                            </div>
+                            <div class="item-card">
+                                <strong>Armadura 1:</strong> {{ membro.armadura.nome if membro.armadura else 'Nenhuma' }}<br>
+                                {% if membro.armadura %}
+                                    <small>
+                                        DEF {{ membro.armadura.def }} / MAG {{ membro.armadura.mag }}<br>
+                                        {{ membro.armadura.efeito_combate }}<br>
+                                        <span class="price-badge">{{ membro.armadura.preco }}</span> · <span class="chapter-badge">Cap. {{ membro.armadura.capitulo_obtencao }}</span>
+                                    </small>
+                                {% endif %}
+                                <br><strong>Armadura 2:</strong> {{ membro.segunda_armadura.nome if membro.segunda_armadura else 'Nenhuma' }}<br>
+                                {% if membro.segunda_armadura %}
+                                    <small>
+                                        DEF {{ membro.segunda_armadura.def }} / MAG {{ membro.segunda_armadura.mag }}<br>
+                                        {{ membro.segunda_armadura.efeito_combate }}<br>
+                                        <span class="price-badge">{{ membro.segunda_armadura.preco }}</span> · <span class="chapter-badge">Cap. {{ membro.segunda_armadura.capitulo_obtencao }}</span>
+                                    </small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Foco selecionado: {{ {'ataque': 'Ataque', 'defesa': 'Defesa', 'magia': 'Magia'}[resultado.foco] }}</p>
+                <div class="item-card">
+                    <strong>Melhor Arma:</strong> {{ resultado.arma.nome if resultado.arma else 'Nenhuma' }}<br>
+                    {% if resultado.arma %}
+                        <small>
+                            Atributos: ATQ {{ resultado.arma.atq }} / MAG {{ resultado.arma.mag }} |
+                            Efeito: {{ resultado.arma.efeito_combate }}<br>
+                            <strong>Preço:</strong> <span class="price-badge">{{ resultado.arma.preco }}</span> |
+                            <strong>Capítulo cadastrado:</strong> <span class="chapter-badge">{{ resultado.arma.capitulo_obtencao }}</span>
+                        </small>
+                    {% endif %}
+                    {% if resultado.alternativa_arma %}
+                        <small><strong>2ª OPÇÃO:</strong> {{ resultado.alternativa_arma.nome }} · ATQ {{ resultado.alternativa_arma.atq }} / MAG {{ resultado.alternativa_arma.mag }} · {{ resultado.alternativa_arma.preco }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="item-card">
+                    <strong>Armadura 1:</strong> {{ resultado.armadura.nome if resultado.armadura else 'Nenhuma' }}<br>
+                    {% if resultado.armadura %}
+                        <small>
+                            Atributos: DEF {{ resultado.armadura.def }} / MAG {{ resultado.armadura.mag }} |
+                            Efeito: {{ resultado.armadura.efeito_combate }}<br>
+                            <strong>Preço:</strong> <span class="price-badge">{{ resultado.armadura.preco }}</span> |
+                            <strong>Capítulo cadastrado:</strong> <span class="chapter-badge">{{ resultado.armadura.capitulo_obtencao }}</span>
+                        </small>
+                    {% endif %}
+                    <br><strong>Armadura 2:</strong> {{ resultado.segunda_armadura.nome if resultado.segunda_armadura else 'Nenhuma' }}<br>
+                    {% if resultado.segunda_armadura %}
+                        <small>
+                            Atributos: DEF {{ resultado.segunda_armadura.def }} / MAG {{ resultado.segunda_armadura.mag }} |
+                            Efeito: {{ resultado.segunda_armadura.efeito_combate }}<br>
+                            <strong>Preço:</strong> <span class="price-badge">{{ resultado.segunda_armadura.preco }}</span> |
+                            <strong>Capítulo cadastrado:</strong> <span class="chapter-badge">{{ resultado.segunda_armadura.capitulo_obtencao }}</span>
+                        </small>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+        {% endif %}
+        {% endif %}
+    </div>
+    <script>
+        const characterSelect = document.getElementById('personagem');
+        const singleFocus = document.getElementById('single-focus');
+        const partyFocus = document.getElementById('party-focus');
+
+        if (characterSelect && singleFocus && partyFocus) {
+            function updateFocusFields() {
+                const isParty = characterSelect.value === 'Party';
+                singleFocus.hidden = isParty;
+                partyFocus.hidden = !isParty;
+                document.getElementById('foco').disabled = isParty;
+                partyFocus.querySelectorAll('select').forEach((select) => {
+                    select.disabled = !isParty;
+                });
+            }
+
+            characterSelect.addEventListener('change', updateFocusFields);
+            updateFocusFields();
+        }
+    </script>
+</body>
+</html>
